@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZukkoQuest — Interaktiv Viktorina</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff3b0 0%, #ffd6e0 48%, #caffbf 100%);
+      --card-bg: #ffffff;
+      --ink: #18181b;
+      --accent: #7c3aed;
+      --accent-2: #ec4899;
+      --lime: #d9f99d;
+      --mint: #a7f3d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .topbar {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 16px 22px;
+      box-shadow: 0 6px 0 var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 3px solid var(--ink);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--lime);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .pill.pink { background: #fbcfe8; }
+    .pill.purple { background: #ddd6fe; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 7px 0 var(--ink);
+    }
+
+    .subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subj-btn {
+      border: 2.5px solid var(--ink);
+      background: #f4f4f5;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subj-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #52525b;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .question {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 2.5px solid var(--ink);
+      background: #fafafa;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      background: #f3e8ff;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn.correct { background: var(--mint); }
+    .opt-btn.wrong { background: #fecdd3; }
+
+    .feedback {
+      margin-top: 14px;
+      min-height: 24px;
+      font-weight: 800;
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .next-btn {
+      background: var(--lime);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .lb-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .lb-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lb-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      font-weight: 800;
+      background: #fef9c3;
+    }
+
+    .lb-item:first-child {
+      background: #fde047;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Z</div>
+        <div>
+          <h1>ZukkoQuest</h1>
+          <small style="font-weight:700;color:#52525b;">O‘ynab o‘rgan, ball to‘pla va yetakchiga aylan!</small>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill" id="scorePill">Ball: 0</div>
+        <div class="pill pink" id="streakPill">Ketma-ket: 0</div>
+        <div class="pill purple" id="levelPill">Daraja: 1</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="subjects" id="subjectBar"></div>
+        <div class="q-meta">
+          <span id="qCounter">Savol 1 / 4</span>
+          <span id="qSubject">Matematika</span>
+        </div>
+        <h2 class="question" id="questionText">Yuklanmoqda...</h2>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackText"></div>
+        <div class="actions">
+          <span id="tipText" style="font-size:13px;font-weight:700;color:#52525b;">Har to‘g‘ri javob +20 ball beradi</span>
+          <button class="next-btn" id="nextBtn">Keyingi savol →</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 class="lb-title">🏆 Reyting Jadvali</h2>
+        <div class="lb-list" id="leaderboard"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const bank = [
+      {
+        subject: "Matematika",
+        q: "18 × 5 nechaga teng?",
+        options: ["80", "90", "95", "100"],
+        answer: 1
+      },
+      {
+        subject: "Ingliz tili",
+        q: "'Knowledge' so‘zining o‘zbekcha ma’nosi nima?",
+        options: ["Bilim", "Sayohat", "Tajriba", "Umid"],
+        answer: 0
+      },
+      {
+        subject: "Kompyuter",
+        q: "HTML fayllar odatda qanday kengaytmaga ega bo‘ladi?",
+        options: [".mp3", ".html", ".exe", ".zip"],
+        answer: 1
+      },
+      {
+        subject: "Biologiya",
+        q: "Oqsilning asosiy qurilish materiali nima?",
+        options: ["Glyukoza", "Aminokislotalar", "Yog‘ kislotalari", "Kraxmal"],
+        answer: 1
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+    let activeSubject = "Barchasi";
+
+    const subjects = ["Barchasi", "Matematika", "Ingliz tili", "Kompyuter", "Biologiya"];
+
+    function filteredQuestions() {
+      if (activeSubject === "Barchasi") return bank;
+      return bank.filter(item => item.subject === activeSubject);
+    }
+
+    function renderSubjects() {
+      const bar = document.getElementById("subjectBar");
+      bar.innerHTML = "";
+      subjects.forEach(s => {
+        const btn = document.createElement("button");
+        btn.className = "subj-btn" + (s === activeSubject ? " active" : "");
+        btn.textContent = s;
+        btn.onclick = () => {
+          activeSubject = s;
+          index = 0;
+          renderSubjects();
+          renderQuestion();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const level = Math.floor(score / 40) + 1;
+      document.getElementById("scorePill").textContent = `Ball: ${score}`;
+      document.getElementById("streakPill").textContent = `Ketma-ket: ${streak}`;
+      document.getElementById("levelPill").textContent = `Daraja: ${level}`;
+      renderLeaderboard();
+    }
+
+    function renderQuestion() {
+      const list = filteredQuestions();
+      if (index >= list.length) index = 0;
+      const item = list[index];
+      answered = false;
+
+      document.getElementById("qCounter").textContent = `Savol ${index + 1} / ${list.length}`;
+      document.getElementById("qSubject").textContent = item.subject;
+      document.getElementById("questionText").textContent = item.q;
+      document.getElementById("feedbackText").textContent = "";
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const allBtns = box.querySelectorAll(".opt-btn");
+          if (i === item.answer) {
+            btn.classList.add("correct");
+            streak += 1;
+            const gained = 20 + (streak - 1) * 5;
+            score += gained;
+            document.getElementById("feedbackText").textContent = `Barakalla! +${gained} ball qo‘shildi.`;
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.answer].classList.add("correct");
+            streak = 0;
+            document.getElementById("feedbackText").textContent = `Xato! To‘g‘ri javob: ${item.options[item.answer]}`;
+          }
+          updateStats();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderLeaderboard() {
+      const players = [
+        { name: "Siz (Zukko)", pts: score },
+        { name: "Madina", pts: 80 },
+        { name: "Javohir", pts: 60 },
+        { name: "Aziza", pts: 40 }
+      ].sort((a, b) => b.pts - a.pts);
+
+      const lb = document.getElementById("leaderboard");
+      lb.innerHTML = "";
+      players.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "lb-item";
+        row.innerHTML = `<span>#${idx + 1} ${p.name}</span><span>${p.pts} ball</span>`;
+        lb.appendChild(row);
+      });
+    }
+
+    document.getElementById("nextBtn").onclick = () => {
+      const list = filteredQuestions();
+      index = (index + 1) % list.length;
+      renderQuestion();
+    };
+
+    renderSubjects();
+    renderQuestion();
+    updateStats();
+  </script>
+</body>
+</html>
