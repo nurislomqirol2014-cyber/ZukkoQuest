@@ -63,7 +63,7 @@
       display: flex;
     }
 
-    /* 1. BOSH YUZ (SERYOZNIY VA TINIQ) */
+    /* 1. BOSH YUZ */
     #viewWelcome {
       background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 54%, #ffffff 54%);
       justify-content: space-between;
@@ -336,7 +336,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 700;
       font-size: 12.5px;
       color: #1e293b;
@@ -357,7 +357,7 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 12px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
@@ -372,18 +372,18 @@
       padding: 3px 10px;
       font-size: 11px;
       font-weight: 700;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .tech-card h4 {
       margin: 0 0 4px;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--ink);
     }
 
     .tech-card p {
-      margin: 0 0 11px;
+      margin: 0 0 10px;
       font-size: 12px;
       color: var(--muted);
       line-height: 1.4;
@@ -392,16 +392,16 @@
     .subj-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .subj-tile {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 12px;
+      border-radius: 16px;
+      padding: 12px 11px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink);
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
@@ -530,378 +530,4 @@
 
     .p-second {
       height: 68px;
-      background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
-    }
-
-    .p-third {
-      height: 52px;
-      background: linear-gradient(180deg, #ede9fe, #ddd6fe);
-    }
-
-    .rank-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      background: #ffffff;
-    }
-
-    /* PASTKI NAVIGATSIYA */
-    .nav-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: none;
-      justify-content: space-around;
-      padding: 8px 6px;
-    }
-
-    .nav-bar.active {
-      display: flex;
-    }
-
-    .nav-item {
-      border: 1px solid transparent;
-      background: none;
-      border-radius: 12px;
-      padding: 5px 9px;
-      font-weight: 700;
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .nav-item.active {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1d4ed8;
-    }
-  </style>
-</head>
-<body>
-  <div class="frame">
-    <!-- 1. BOSH YUZ -->
-    <section id="viewWelcome" class="view active">
-      <div class="w-top-area">
-        <div class="w-header">
-          <div class="w-brand">
-            <span class="w-logo">Z</span>
-            <span>ZukkoQuest</span>
-          </div>
-          <button class="w-skip" onclick="goView('viewHome')">Kirish</button>
-        </div>
-
-        <div class="hero-panel">
-          <span class="hero-tag">Intellektual Platforma</span>
-          <h2>Bilim va Aniqlik<br>Natija Beradi</h2>
-          <p>Fanlar bo‘yicha tizimli testlar, vaqt nazorati va reyting tizimi.</p>
-        </div>
-
-        <div class="meta-strip">
-          <div class="meta-cell">
-            <strong>4 ta</strong>
-            <span>Asosiy fan</span>
-          </div>
-          <div class="meta-cell">
-            <strong>20 ta</strong>
-            <span>Jami savol</span>
-          </div>
-          <div class="meta-cell">
-            <strong>20 s</strong>
-            <span>Har savolga</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="w-body">
-        <div>
-          <h1>Aqlli Viktorina<br>Sinovini Boshlang</h1>
-          <p>Matematika, Ingliz tili, Biologiya va Informatika yo‘nalishlarida o‘z darajangizni aniqlang.</p>
-        </div>
-
-        <button class="get-started-btn" onclick="goView('viewHome')">
-          <span>Boshlash (Get Started)</span>
-          <span class="cta-badge">Kirish →</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 2. ASOSIY SAHIFA -->
-    <section id="viewHome" class="view inner-page">
-      <div class="top-user">
-        <div class="user-left">
-          <div class="avatar-circle">ZQ</div>
-          <div>
-            <div style="font-weight:800;font-size:14.5px;color:#0f172a;">Zukko Ishtirokchi</div>
-            <div style="font-size:11.5px;color:#64748b;font-weight:600;">Daraja <span id="uLevel">1</span></div>
-          </div>
-        </div>
-        <div class="coin-badge">🪙 <span id="uCoins">0</span> ball</div>
-      </div>
-
-      <div class="champ-card" onclick="openSubject('Barchasi')">
-        <div>
-          <h3>Umumiy Sinov (20 savol)</h3>
-          <p>Barcha 4 ta fandan ketma-ket savollarni ishlab, yuqori reytingga chiqing.</p>
-        </div>
-        <div style="font-size:34px;">🏆</div>
-      </div>
-
-      <div class="pro-card" onclick="goView('viewRank')">
-        <span>📊 Reyting jadvali va podium</span>
-        <span>›</span>
-      </div>
-
-      <div class="sec-label">
-        <span>Fanlar bo‘yicha bo‘limlar</span>
-        <span style="font-size:11.5px;color:#64748b;font-weight:600;">Har biri 5 savol</span>
-      </div>
-
-      <div class="tech-card" onclick="openSubject('Informatika')">
-        <span class="pill-mini">Informatika • 5 savol</span>
-        <h4>Kompyuter va Texnologiyalar</h4>
-        <p>Veb-texnologiyalar, xotira birliklari, klaviatura buyruqlari va arxitektura.</p>
-        <span style="display:inline-block;background:#0f172a;color:#fff;padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;">Testni boshlash →</span>
-      </div>
-
-      <div class="subj-grid">
-        <div class="subj-tile" onclick="openSubject('Matematika')">📐 Matematika (5)</div>
-        <div class="subj-tile" onclick="openSubject('Ingliz tili')">🇬🇧 Ingliz tili (5)</div>
-        <div class="subj-tile" onclick="openSubject('Biologiya')">🧬 Biologiya (5)</div>
-        <div class="subj-tile" onclick="openSubject('Barchasi')">🎯 Barchasi (20)</div>
-      </div>
-    </section>
-
-    <!-- 3. TEST EKRANI -->
-    <section id="viewQuiz" class="view inner-page">
-      <div class="top-user">
-        <strong id="qSubjName" style="font-size:15.5px;font-weight:800;">Matematika</strong>
-        <div style="display:flex;gap:8px;">
-          <div class="coin-badge" id="qClock">⏱ 20s</div>
-          <div class="coin-badge">🪙 <span id="qCoins">0</span></div>
-        </div>
-      </div>
-
-      <div class="quiz-panel">
-        <div id="qIndexText" style="font-size:12px;font-weight:700;color:#64748b;margin-bottom:6px;">Savol 1 / 5</div>
-        <h3 id="qTitleText" style="margin:0 0 10px;font-size:17.5px;line-height:1.38;font-weight:800;">Savol...</h3>
-        <div id="qChoices"></div>
-        <div id="qNote" style="margin-top:12px;font-weight:700;font-size:13px;min-height:20px;color:#334155;"></div>
-        <button class="next-action" onclick="moveNextQuestion()">Keyingi savol →</button>
-      </div>
-    </section>
-
-    <!-- 4. REYTING EKRANI -->
-    <section id="viewRank" class="view inner-page">
-      <div class="lb-banner">🏆 Reyting Jadvali</div>
-
-      <div class="podium-row">
-        <div class="p-item">
-          <div class="p-title">Madina</div>
-          <div class="p-val">120</div>
-          <div class="p-pillar p-second">2</div>
-        </div>
-        <div class="p-item">
-          <div class="p-title">Siz</div>
-          <div class="p-val" id="pMyVal">0</div>
-          <div class="p-pillar p-first">1</div>
-        </div>
-        <div class="p-item">
-          <div class="p-title">Javohir</div>
-          <div class="p-val">80</div>
-          <div class="p-pillar p-third">3</div>
-        </div>
-      </div>
-
-      <div id="rankList"></div>
-    </section>
-
-    <!-- PASTKI NAVIGATSIYA -->
-    <nav id="navBar" class="nav-bar">
-      <button class="nav-item active" id="nHome" onclick="goView('viewHome')">🏠<span>Asosiy</span></button>
-      <button class="nav-item" id="nQuiz" onclick="goView('viewQuiz')">📝<span>Test</span></button>
-      <button class="nav-item" id="nPlay" onclick="openSubject('Barchasi')">▶<span>Sinov</span></button>
-      <button class="nav-item" id="nRank" onclick="goView('viewRank')">🏆<span>Reyting</span></button>
-      <button class="nav-item" onclick="goView('viewWelcome')">👋<span>Bosh</span></button>
-    </nav>
-  </div>
-
-  <script>
-    const quizData = [
-      // Matematika (5 ta)
-      { subj: "Matematika", q: "24 × 5 nechaga teng?", opts: ["110", "120", "125", "140"], ans: 1 },
-      { subj: "Matematika", q: "144 ni 12 ga bo‘lsak necha chiqadi?", opts: ["10", "11", "12", "14"], ans: 2 },
-      { subj: "Matematika", q: "Kvadratning tomoni 8 sm bo‘lsa, yuzi necha sm²?", opts: ["16 sm²", "32 sm²", "64 sm²", "48 sm²"], ans: 2 },
-      { subj: "Matematika", q: "480 + 325 yig‘indini toping.", opts: ["795", "805", "815", "705"], ans: 1 },
-      { subj: "Matematika", q: "16 ning kvadrati nechaga teng?", opts: ["196", "225", "256", "289"], ans: 2 },
-
-      // Ingliz tili (5 ta)
-      { subj: "Ingliz tili", q: "'Knowledge' so‘zining o‘zbekcha ma’nosi nima?", opts: ["Bilim", "Sayohat", "Tajriba", "Umid"], ans: 0 },
-      { subj: "Ingliz tili", q: "'Child' so‘zining ko‘plik shakli qaysi?", opts: ["Childs", "Children", "Childes", "Childrens"], ans: 1 },
-      { subj: "Ingliz tili", q: "She ___ to school every day.", opts: ["go", "goes", "going", "gone"], ans: 1 },
-      { subj: "Ingliz tili", q: "'Challenge' so‘zining ma’nosi nima?", opts: ["Sinov / Chorlov", "Yutuq", "Kitob", "Qoida"], ans: 0 },
-      { subj: "Ingliz tili", q: "'Fast' so‘zining zid ma’nosi qaysi?", opts: ["Quick", "Slow", "High", "Bright"], ans: 1 },
-
-      // Biologiya (5 ta)
-      { subj: "Biologiya", q: "Oqsilning asosiy qurilish materiali nima?", opts: ["Glyukoza", "Aminokislotalar", "Yog‘ kislotalari", "Kraxmal"], ans: 1 },
-      { subj: "Biologiya", q: "Fotosintez jarayoni o‘simlikda qayerda kechadi?", opts: ["Ildizda", "Bargdagi xloroplastda", "Poyada", "Gulda"], ans: 1 },
-      { subj: "Biologiya", q: "Hujayraning 'energiya stansiyasi' qaysi organoid?", opts: ["Mitoxondriya", "Yadro", "Ribosoma", "Lizosoma"], ans: 0 },
-      { subj: "Biologiya", q: "Inson organizmidagi eng katta organ qaysi?", opts: ["Jigar", "Teri", "O‘pka", "Yurak"], ans: 1 },
-      { subj: "Biologiya", q: "Qonning kislorod tashiydigan hujayrasi qaysi?", opts: ["Eritrotsit", "Leykotsit", "Trombotsit", "Plazma"], ans: 0 },
-
-      // Informatika (5 ta)
-      { subj: "Informatika", q: "HTML fayllar qanday kengaytmaga ega bo‘ladi?", opts: [".mp3", ".html", ".exe", ".zip"], ans: 1 },
-      { subj: "Informatika", q: "1 Kilobayt (KB) nechta baytga teng?", opts: ["100 bayt", "512 bayt", "1024 bayt", "2000 bayt"], ans: 2 },
-      { subj: "Informatika", q: "Nusxalangan matnni joylashtirish tugmalari qaysi?", opts: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + P"], ans: 1 },
-      { subj: "Informatika", q: "Kompyuterning asosiy hisoblash qurilmasi qaysi?", opts: ["Monitor", "Protsessor (CPU)", "Klaviatura", "Sichqoncha"], ans: 1 },
-      { subj: "Informatika", q: "Veb-saytlarni ochadigan dastur nima deyiladi?", opts: ["Brauzer", "Arxivator", "Drayver", "Antivirus"], ans: 0 }
-    ];
-
-    let totalScore = 0;
-    let selectedSubj = "Barchasi";
-    let stepIdx = 0;
-    let answeredFlag = false;
-    let timerSec = 20;
-    let timerHandle = null;
-
-    function goView(viewId) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      const el = document.getElementById(viewId);
-      if (el) el.classList.add("active");
-
-      const bar = document.getElementById("navBar");
-      if (viewId === "viewWelcome") {
-        bar.classList.remove("active");
-        clearInterval(timerHandle);
-      } else {
-        bar.classList.add("active");
-      }
-
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      if (viewId === "viewHome") document.getElementById("nHome").classList.add("active");
-      if (viewId === "viewQuiz") {
-        document.getElementById("nQuiz").classList.add("active");
-        renderQuizCard();
-      }
-      if (viewId === "viewRank") {
-        document.getElementById("nRank").classList.add("active");
-        renderRankCards();
-      }
-    }
-
-    function openSubject(subj) {
-      selectedSubj = subj;
-      stepIdx = 0;
-      goView("viewQuiz");
-      renderQuizCard();
-    }
-
-    function getPool() {
-      return selectedSubj === "Barchasi" ? quizData : quizData.filter(x => x.subj === selectedSubj);
-    }
-
-    function beginTimer() {
-      clearInterval(timerHandle);
-      timerSec = 20;
-      document.getElementById("qClock").textContent = `⏱ ${timerSec}s`;
-      timerHandle = setInterval(() => {
-        timerSec -= 1;
-        document.getElementById("qClock").textContent = `⏱ ${timerSec}s`;
-        if (timerSec <= 0 && !answeredFlag) {
-          clearInterval(timerHandle);
-          answeredFlag = true;
-          const qObj = getPool()[stepIdx];
-          const btns = document.querySelectorAll(".choice-btn");
-          if (btns[qObj.ans]) btns[qObj.ans].classList.add("right");
-          document.getElementById("qNote").textContent = `Vaqt yakunlandi. To‘g‘ri javob: ${qObj.opts[qObj.ans]}`;
-        }
-      }, 1000);
-    }
-
-    function syncAllScores() {
-      document.getElementById("uCoins").textContent = totalScore;
-      document.getElementById("qCoins").textContent = totalScore;
-      document.getElementById("pMyVal").textContent = totalScore;
-      document.getElementById("uLevel").textContent = Math.floor(totalScore / 60) + 1;
-    }
-
-    function renderQuizCard() {
-      const pool = getPool();
-      if (stepIdx >= pool.length) stepIdx = 0;
-      const qObj = pool[stepIdx];
-      answeredFlag = false;
-
-      document.getElementById("qSubjName").textContent = qObj.subj;
-      document.getElementById("qIndexText").textContent = `Savol ${stepIdx + 1} / ${pool.length}`;
-      document.getElementById("qTitleText").textContent = qObj.q;
-      document.getElementById("qNote").textContent = "";
-
-      const box = document.getElementById("qChoices");
-      box.innerHTML = "";
-
-      qObj.opts.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "choice-btn";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (answeredFlag) return;
-          answeredFlag = true;
-          clearInterval(timerHandle);
-          const all = box.querySelectorAll(".choice-btn");
-          if (i === qObj.ans) {
-            btn.classList.add("right");
-            totalScore += 20;
-            syncAllScores();
-            document.getElementById("qNote").textContent = "To‘g‘ri javob (+20 ball)";
-          } else {
-            btn.classList.add("wrong");
-            all[qObj.ans].classList.add("right");
-            document.getElementById("qNote").textContent = `Noto‘g‘ri. To‘g‘ri javob: ${qObj.opts[qObj.ans]}`;
-          }
-        };
-        box.appendChild(btn);
-      });
-
-      beginTimer();
-    }
-
-    function moveNextQuestion() {
-      const pool = getPool();
-      stepIdx = (stepIdx + 1) % pool.length;
-      renderQuizCard();
-    }
-
-    function renderRankCards() {
-      syncAllScores();
-      const rows = [
-        { pos: "#4", name: "Aziza", pts: 60 },
-        { pos: "#5", name: "Sardor", pts: 40 },
-        { pos: "#6", name: "Malika", pts: 20 }
-      ];
-      const box = document.getElementById("rankList");
-      box.innerHTML = "";
-      rows.forEach(r => {
-        const div = document.createElement("div");
-        div.className = "rank-card";
-        div.innerHTML = `<span>${r.pos} ${r.name}</span><span>🪙 ${r.pts}</span>`;
-        box.appendChild(div);
-      });
-    }
-
-    syncAllScores();
-  </script>
-</body>
-</html>
+      background: linear-gradient(180deg,
