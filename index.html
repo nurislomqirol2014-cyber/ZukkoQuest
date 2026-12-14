@@ -439,33 +439,33 @@
       <div class="banner-blue" onclick="startSubject('Barchasi')">
         <div>
           <h3>Viktorina Chempioni Bo‘l</h3>
-          <p>Savollarga tez javob berib, oltin kubok va reyting ballarini yig‘!</p>
+          <p>20 ta savolga javob berib, oltin kubok va reyting ballarini yig‘!</p>
         </div>
         <div style="font-size:52px;">🏆</div>
       </div>
 
       <div class="pro-strip">
-        <span>👑 Kunlik Bonus: +50 ball tayyor</span>
+        <span>👑 Har bir fan: 5 ta savol</span>
         <button onclick="openApp('rankScreen')" style="border:2px solid #161822;background:#ffd84d;border-radius:10px;padding:5px 10px;font-weight:900;cursor:pointer;">Reyting →</button>
       </div>
 
       <div class="section-head">
         <span>Mashhur o‘yinlar</span>
-        <span style="font-size:12px;color:#64748b;">4 ta fan</span>
+        <span style="font-size:12px;color:#64748b;">20 ta savol</span>
       </div>
 
       <div class="featured-card" onclick="startSubject('Kompyuter')">
-        <span class="tag">Texnologiya</span>
+        <span class="tag">Texnologiya • 5 savol</span>
         <h4>Kelajak Texnologiyalari</h4>
-        <p>Kompyuter va dasturlash bo‘yicha qiziqarli testlarni yechib mahoratingni oshir.</p>
+        <p>Kompyuter, internet va dasturlash bo‘yicha 5 ta qiziqarli testni yech.</p>
         <span style="display:inline-block;background:#161822;color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;">O‘ynash ↗</span>
       </div>
 
       <div class="subject-grid">
-        <div class="mini-card" onclick="startSubject('Matematika')">📐 Matematika</div>
-        <div class="mini-card mint" onclick="startSubject('Ingliz tili')">🇬🇧 Ingliz tili</div>
-        <div class="mini-card mint" onclick="startSubject('Biologiya')">🧬 Biologiya</div>
-        <div class="mini-card" onclick="startSubject('Barchasi')">🎯 Aralash test</div>
+        <div class="mini-card" onclick="startSubject('Matematika')">📐 Matematika (5)</div>
+        <div class="mini-card mint" onclick="startSubject('Ingliz tili')">🇬🇧 Ingliz tili (5)</div>
+        <div class="mini-card mint" onclick="startSubject('Biologiya')">🧬 Biologiya (5)</div>
+        <div class="mini-card" onclick="startSubject('Barchasi')">🎯 Aralash (20)</div>
       </div>
     </section>
 
@@ -477,7 +477,7 @@
       </div>
 
       <div class="quiz-box">
-        <div id="qCounter" style="font-size:13px;font-weight:800;color:#64748b;margin-bottom:8px;">Savol 1 / 4</div>
+        <div id="qCounter" style="font-size:13px;font-weight:800;color:#64748b;margin-bottom:8px;">Savol 1 / 5</div>
         <h3 id="questionText" style="margin:0 0 10px;font-size:20px;">Savol...</h3>
         <div id="optionsBox"></div>
         <div id="feedbackText" style="margin-top:12px;font-weight:800;min-height:22px;"></div>
@@ -524,115 +524,29 @@
 
   <script>
     const questions = [
+      // Matematika (5 ta savol)
       { subj: "Matematika", q: "24 × 5 nechaga teng?", opts: ["110", "120", "125", "140"], ans: 1 },
+      { subj: "Matematika", q: "144 ni 12 ga bo‘lsak necha chiqadi?", opts: ["10", "11", "12", "14"], ans: 2 },
+      { subj: "Matematika", q: "Kvadratning tomoni 7 sm bo‘lsa, uning perimetri necha sm?", opts: ["14 sm", "21 sm", "28 sm", "49 sm"], ans: 2 },
+      { subj: "Matematika", q: "350 + 275 yig‘indini toping.", opts: ["615", "625", "635", "525"], ans: 1 },
+      { subj: "Matematika", q: "15 ning kvadrati nechaga teng?", opts: ["125", "200", "225", "250"], ans: 2 },
+
+      // Ingliz tili (5 ta savol)
       { subj: "Ingliz tili", q: "'Champion' so‘zining tarjimasi nima?", opts: ["G‘olib / Chempion", "O‘quvchi", "Kitob", "Do‘st"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Book' so‘zining ko‘plik shakli qaysi?", opts: ["Books", "Bookes", "Booken", "Boks"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Smart' so‘zining ma’nosi nima?", opts: ["Aqlli", "Tez", "Kuchli", "Yangi"], ans: 0 },
+      { subj: "Ingliz tili", q: "Bo‘sh o‘rinni to‘ldiring: I ___ a student.", opts: ["am", "is", "are", "be"], ans: 0 },
+      { subj: "Ingliz tili", q: "'Sun' so‘zi nimani bildiradi?", opts: ["Oy", "Yulduz", "Quyosh", "Bulut"], ans: 2 },
+
+      // Kompyuter (5 ta savol)
       { subj: "Kompyuter", q: "Veb-sahifaning asosiy tuzilishi qaysi tilda yoziladi?", opts: ["HTML", "MP4", "JPG", "ZIP"], ans: 0 },
-      { subj: "Biologiya", q: "Inson tanasidagi eng katta organ qaysi?", opts: ["Yurak", "Teri", "O‘pka", "Jigar"], ans: 1 }
-    ];
+      { subj: "Kompyuter", q: "Matnni nusxalash uchun qaysi klaviatura tugmalari bosiladi?", opts: ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Alt + F4"], ans: 0 },
+      { subj: "Kompyuter", q: "Brauzer vazifasi nima?", opts: ["Veb-saytlarni ochish", "Rasm chizish", "Ovoz yozish", "Fayl siqish"], ans: 0 },
+      { subj: "Kompyuter", q: "1 kilobayt (KB) nechta baytga teng?", opts: ["100 bayt", "512 bayt", "1024 bayt", "2048 bayt"], ans: 2 },
+      { subj: "Kompyuter", q: "Klaviatura qanday qurilma hisoblanadi?", opts: ["Kiritish qurilmasi", "Chiqarish qurilmasi", "Xotira kartasi", "Protsessor"], ans: 0 },
 
-    let score = 0;
-    let currentSubj = "Barchasi";
-    let idx = 0;
-    let answered = false;
-
-    function openApp(screenId) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
-
-      const nav = document.getElementById("bottomNav");
-      if (screenId === "welcomeScreen") {
-        nav.classList.remove("show");
-      } else {
-        nav.classList.add("show");
-      }
-
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (screenId === "homeScreen") document.getElementById("navHome").classList.add("active");
-      if (screenId === "quizScreen") document.getElementById("navQuiz").classList.add("active");
-      if (screenId === "rankScreen") {
-        document.getElementById("navRank").classList.add("active");
-        renderRank();
-      }
-    }
-
-    function startSubject(subj) {
-      currentSubj = subj;
-      idx = 0;
-      openApp("quizScreen");
-      renderQuestion();
-    }
-
-    function getList() {
-      return currentSubj === "Barchasi" ? questions : questions.filter(x => x.subj === currentSubj);
-    }
-
-    function renderQuestion() {
-      const list = getList();
-      if (idx >= list.length) idx = 0;
-      const item = list[idx];
-      answered = false;
-
-      document.getElementById("quizSubjTitle").textContent = item.subj;
-      document.getElementById("qCounter").textContent = `Savol ${idx + 1} / ${list.length}`;
-      document.getElementById("questionText").textContent = item.q;
-      document.getElementById("feedbackText").textContent = "";
-
-      const box = document.getElementById("optionsBox");
-      box.innerHTML = "";
-
-      item.opts.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (answered) return;
-          answered = true;
-          const all = box.querySelectorAll(".opt-btn");
-          if (i === item.ans) {
-            btn.classList.add("correct");
-            score += 20;
-            updateScores();
-            document.getElementById("feedbackText").textContent = "To‘g‘ri! +20 ball qo‘shildi 🎉";
-          } else {
-            btn.classList.add("wrong");
-            all[item.ans].classList.add("correct");
-            document.getElementById("feedbackText").textContent = "Xato! To‘g‘ri javob yashil rangda.";
-          }
-        };
-        box.appendChild(btn);
-      });
-    }
-
-    function nextQuestion() {
-      const list = getList();
-      idx = (idx + 1) % list.length;
-      renderQuestion();
-    }
-
-    function updateScores() {
-      document.getElementById("homeScore").textContent = score;
-      document.getElementById("quizScore").textContent = score;
-      document.getElementById("podiumMyPts").textContent = score;
-    }
-
-    function renderRank() {
-      updateScores();
-      const others = [
-        { rank: "#4", name: "Aziza", pts: 45 },
-        { rank: "#5", name: "Sardor", pts: 30 },
-        { rank: "#6", name: "Malika", pts: 20 }
-      ];
-      const box = document.getElementById("lbRows");
-      box.innerHTML = "";
-      others.forEach(p => {
-        const row = document.createElement("div");
-        row.className = "lb-row";
-        row.innerHTML = `<span>${p.rank} ${p.name}</span><span>🪙 ${p.pts}</span>`;
-        box.appendChild(row);
-      });
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
+      // Biologiya (5 ta savol)
+      { subj: "Biologiya", q: "Inson tanasidagi eng katta organ qaysi?", opts: ["Yurak", "Teri", "O‘pka", "Jigar"], ans: 1 },
+      { subj: "Biologiya", q: "O‘simliklar quyosh nuridan foydalanib oziq hosil qilishi nima deyiladi?", opts: ["Fotosintez", "Nafas olish", "Bug‘lanish", "Bo‘linish"], ans: 0 },
+      { subj: "Biologiya", q: "Hujayraning 'energiya stansiyasi' deb qaysi qism ataladi?", opts: ["Mitoxondriya", "Yadro", "Ribosoma", "Vakuola"], ans: 0 },
+      { subj: "Biologiya", q: "Odamda nechta ju
