@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZukkoQuest — Aqlli Viktorina</title>
+  <title>ZukkoQuest — Bolalar Aqlli Viktorinasi</title>
   <style>
     :root {
-      --ink: #161822;
-      --yellow: #ffd84d;
-      --mint: #b8f2b6;
-      --pink: #fbcfe8;
-      --blue: #93c5fd;
-      --purple: #ddd6fe;
+      --ink: #141824;
+      --yellow: #ffd43b;
+      --mint: #8ce99a;
+      --sky: #74c0fc;
+      --pink: #faa2c1;
+      --lilac: #d0bfff;
+      --white: #ffffff;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -19,288 +20,310 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #fff3b0 0%, #ffd6e0 48%, #caffbf 100%);
-      color: var(--ink);
+      background: linear-gradient(135deg, #d0ebff 0%, #f3d9fa 50%, #fff3bf 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: 16px;
+      color: var(--ink);
     }
 
-    /* 1. BOSH SAHIFA (WELCOME SCREEN) */
-    .welcome-wrap {
-      max-width: 960px;
-      margin: 12px auto;
-      background: #ffffff;
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      height: 760px;
+      background: var(--white);
       border: 3px solid var(--ink);
-      border-radius: 34px;
-      padding: 28px;
-      box-shadow: 0 10px 0 var(--ink);
+      border-radius: 36px;
+      box-shadow: 0 12px 0 var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
 
-    .welcome-top {
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 18px 84px;
+      overflow-y: auto;
+    }
+
+    .screen.active { display: flex; }
+
+    /* 1. BOSH YUZ */
+    #welcomeScreen {
+      padding-bottom: 22px;
+      background: radial-gradient(circle at top, #d0ebff 0%, #edf2ff 56%, #ffffff 57%);
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-badge {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       font-weight: 900;
-      font-size: 24px;
+      font-size: 19px;
     }
 
-    .logo-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
-      border: 3px solid var(--ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      font-weight: 900;
+    .skip-btn {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
     }
 
-    .welcome-hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (max-width: 820px) {
-      .welcome-hero { grid-template-columns: 1fr; }
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #bfdbfe, #e9d5ff);
+    .hero-box {
+      margin: 14px auto 6px;
+      background: linear-gradient(135deg, #a5d8ff, #d0bfff);
       border: 3px solid var(--ink);
       border-radius: 28px;
-      padding: 26px;
+      padding: 24px 18px;
+      position: relative;
       box-shadow: 6px 6px 0 var(--yellow);
     }
 
-    .hero-card h1 {
-      margin: 0 0 10px;
-      font-size: 34px;
+    .trophy-float {
+      position: absolute;
+      top: -28px;
+      right: -8px;
+      font-size: 50px;
+      transform: rotate(12deg);
+    }
+
+    .hero-box h2 {
+      margin: 0 0 8px;
+      font-size: 27px;
       line-height: 1.15;
       font-weight: 900;
     }
 
-    .hero-card p {
-      margin: 0 0 18px;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.5;
-    }
-
-    .name-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 2.5px solid var(--ink);
-      font-size: 15px;
+    .hero-box p {
+      margin: 0;
+      font-size: 13.5px;
       font-weight: 700;
-      margin-bottom: 14px;
-      background: #fff;
+      color: #1e293b;
     }
 
-    .start-btn {
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 18px;
-      border: 3px solid var(--ink);
-      background: var(--yellow);
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 0 var(--ink);
-      transition: transform 0.08s ease;
-    }
-
-    .start-btn:hover { transform: translateY(-2px); }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .feat-box {
-      border: 2.5px solid var(--ink);
-      border-radius: 20px;
-      padding: 16px;
-      font-weight: 800;
-      background: #fef9c3;
-    }
-
-    .feat-box.mint { background: #dcfce7; }
-    .feat-box.pink { background: #fce7f3; }
-    .feat-box.blue { background: #e0f2fe; }
-
-    /* 2. ASOSIY VIKTORINA EKRANI */
-    .app-wrap {
-      display: none;
-      max-width: 980px;
-      margin: 0 auto;
-      gap: 20px;
-      flex-direction: column;
-    }
-
-    .app-wrap.active { display: flex; }
-    .welcome-wrap.hidden { display: none; }
-
-    .topbar {
-      background: #ffffff;
-      border: 3px solid var(--ink);
-      border-radius: 24px;
-      padding: 16px 22px;
-      box-shadow: 0 6px 0 var(--ink);
+    .art-strip {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 32px;
+      margin: 8px 0;
+    }
+
+    .welcome-footer h3 {
+      margin: 4px 0 6px;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .welcome-footer p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .start-pill {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 18px 6px 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--yellow);
     }
 
-    .stats {
+    .start-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    /* 2. ASOSIY MENYU */
+    .head-row {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      margin-bottom: 14px;
     }
 
-    .pill {
-      background: var(--mint);
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .badge-pill {
+      background: #fff9db;
       border: 2.5px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-weight: 800;
+      padding: 5px 12px;
+      font-weight: 900;
       font-size: 13px;
     }
 
-    .pill.pink { background: var(--pink); }
-    .pill.purple { background: var(--purple); }
-    .pill.yellow { background: var(--yellow); }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 800px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: #ffffff;
-      border: 3px solid var(--ink);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 7px 0 var(--ink);
-    }
-
-    .subjects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .subj-btn {
+    .champ-banner {
+      background: linear-gradient(135deg, #a5d8ff, #e7f5ff);
       border: 2.5px solid var(--ink);
-      background: #f4f4f5;
-      border-radius: 14px;
-      padding: 8px 13px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .subj-btn.active {
-      background: #7c3aed;
-      color: #ffffff;
-    }
-
-    .q-meta {
+      border-radius: 22px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .champ-banner h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; }
+    .champ-banner p { margin: 0; font-size: 12px; font-weight: 700; color: #334155; max-width: 210px; }
+
+    .info-bar {
+      background: #f3d9fa;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
       font-weight: 800;
-      color: #52525b;
-      margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    .question {
-      font-size: 20px;
+    .sec-title {
       font-weight: 900;
-      line-height: 1.35;
-      margin: 0 0 16px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
     }
 
-    .options {
+    .featured-box {
+      background: linear-gradient(135deg, #fcc2d7, #ffdeeb);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .featured-box h4 { margin: 0 0 4px; font-size: 18px; font-weight: 900; }
+    .featured-box p { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: #334155; }
+
+    .grid-2 {
       display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .subj-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      background: #fff9db;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .subj-card.mint { background: #d3f9d8; }
+    .subj-card.sky { background: #d0ebff; }
+    .subj-card.lilac { background: #e5dbff; }
+
+    /* 3. TEST EKRANI */
+    .quiz-card {
+      background: #f8fafc;
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 5px 0 var(--ink);
     }
 
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 13px 16px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 9px;
+      border-radius: 15px;
       border: 2.5px solid var(--ink);
-      background: #fafafa;
-      font-size: 15px;
-      font-weight: 700;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 14.5px;
       cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-
-    .opt-btn:hover {
-      background: #f3e8ff;
-      transform: translateY(-2px);
     }
 
     .opt-btn.correct { background: var(--mint); }
-    .opt-btn.wrong { background: #fecdd3; }
+    .opt-btn.wrong { background: #ffc9c9; }
 
-    .feedback {
+    .next-btn {
       margin-top: 14px;
-      min-height: 22px;
-      font-weight: 800;
-    }
-
-    .actions {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-sm {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: 2.5px solid var(--ink);
       background: var(--yellow);
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 10px 16px;
       font-weight: 900;
+      font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
     }
 
-    .btn-home {
-      background: #e0f2fe;
+    /* 4. REYTING */
+    .lb-pill {
+      text-align: center;
+      background: #d0ebff;
       border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 8px 14px;
-      font-weight: 800;
-      cursor: pointer;
+      border-radius: 999px;
+      padding: 9px;
+      font-weight: 900;
+      font-size: 17px;
+      margin-bottom: 14px;
     }
 
     .podium {
@@ -308,22 +331,23 @@
       align-items: flex-end;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
     .pod-col { flex: 1; }
-    .pod-name { font-weight: 800; font-size: 12px; margin: 4px 0; }
+    .pod-name { font-weight: 800; font-size: 12px; margin: 3px 0; }
     .pod-pts {
       display: inline-block;
-      background: #fef9c3;
+      background: #fff9db;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       font-size: 11px;
       font-weight: 900;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
+
     .pod-block {
       border: 2.5px solid var(--ink);
       border-radius: 12px 12px 4px 4px;
@@ -331,294 +355,101 @@
       display: grid;
       place-items: center;
     }
-    .pod-1 { height: 82px; background: #bbf7d0; }
-    .pod-2 { height: 62px; background: #fde68a; }
-    .pod-3 { height: 48px; background: #fbcfe8; }
 
-    .lb-list { display: grid; gap: 8px; }
-    .lb-item {
+    .pod-1 { height: 86px; background: #b2f2bb; }
+    .pod-2 { height: 66px; background: #ffec99; }
+    .pod-3 { height: 52px; background: #fcc2d7; }
+
+    .lb-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      border-radius: 14px;
+      padding: 10px 13px;
       border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      margin-bottom: 8px;
       font-weight: 800;
-      background: #fef9c3;
-      font-size: 14px;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    /* PASTKI MENYU */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 3px solid var(--ink);
+      display: none;
+      justify-content: space-around;
+      padding: 8px 6px;
+    }
+
+    .bottom-nav.show { display: flex; }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      background: none;
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      background: #d0ebff;
+      border-color: var(--ink);
     }
   </style>
 </head>
 <body>
-
-  <!-- BOSH YUZ -->
-  <div class="welcome-wrap" id="welcomeScreen">
-    <div class="welcome-top">
-      <div class="brand-badge">
-        <div class="logo-box">Z</div>
-        <span>ZukkoQuest</span>
-      </div>
-      <span class="pill yellow">🏆 20 ta yangi savol • 4 ta fan</span>
-    </div>
-
-    <div class="welcome-hero">
-      <div class="hero-card">
-        <h1>Bilimingni sinab ko‘r va chempion bo‘l!</h1>
-        <p>
-          Matematika, Ingliz tili, Biologiya va Informatika fanlaridan har birida <b>5 tadan</b> savol tayyorlandi.
-          To‘g‘ri javob bering, ketma-ketlik seriyasini oshiring va reytingda yuqoriga chiqing!
-        </p>
-        <input type="text" id="playerNameInput" class="name-input" placeholder="Ismingizni kiriting (masalan: Nurislom)" value="Nurislom" />
-        <button class="start-btn" onclick="enterQuest()">🚀 Viktorinani Boshlash</button>
+  <div class="phone">
+    <!-- 1. BOSH YUZ -->
+    <section id="welcomeScreen" class="screen active">
+      <div class="top-bar">
+        <span>ZukkoQuest 🏆</span>
+        <button class="skip-btn" onclick="openScreen('homeScreen')">Kirish</button>
       </div>
 
-      <div class="feature-grid">
-        <div class="feat-box">📐 Matematika<br><small>5 ta test savoli</small></div>
-        <div class="feat-box mint">🇬🇧 Ingliz tili<br><small>5 ta test savoli</small></div>
-        <div class="feat-box pink">🧬 Biologiya<br><small>5 ta test savoli</small></div>
-        <div class="feat-box blue">💻 Informatika<br><small>5 ta test savoli</small></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ASOSIY VIKTORINA -->
-  <div class="app-wrap" id="appScreen">
-    <header class="topbar">
-      <div class="brand-badge">
-        <div class="logo-box">Z</div>
-        <div>
-          <div style="font-size:20px;font-weight:900;">ZukkoQuest</div>
-          <small style="font-size:12px;color:#52525b;font-weight:700;" id="greetingText">O‘yinchi: Nurislom</small>
+      <div>
+        <div class="hero-box">
+          <div class="trophy-float">🏆</div>
+          <h2>Aqlli O‘yin<br>G‘alaba Keltiradi</h2>
+          <p>Quvnoq, tiniq va foydali viktorina — har kuni yangi bilim va g‘alaba!</p>
+        </div>
+        <div class="art-strip">
+          <span>📚</span><span>🧠</span><span>⭐</span><span>🚀</span>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="pill" id="scorePill">Ball: 0</div>
-        <div class="pill pink" id="streakPill">Ketma-ket: 0</div>
-        <div class="pill purple" id="levelPill">Daraja: 1</div>
-        <div class="pill yellow" id="timerPill">⏱ 20s</div>
-        <button class="btn-home" onclick="backToWelcome()">🏠 Bosh yuz</button>
+      <div class="welcome-footer">
+        <h3>Bolalar Uchun Aqlli Viktorina</h3>
+        <p>4 ta fandan 20 ta savol, vaqt hisoblagichi va reyting podiumi kutmoqda.</p>
+        <button class="start-pill" onclick="openScreen('homeScreen')">
+          <span class="start-circle">→</span>
+          <span>Boshlash (Get Started)</span>
+          <span>›››</span>
+        </button>
       </div>
-    </header>
+    </section>
 
-    <div class="main-grid">
-      <section class="card">
-        <div class="subjects" id="subjectBar"></div>
-        <div class="q-meta">
-          <span id="qCounter">Savol 1 / 5</span>
-          <span id="qSubject">Matematika</span>
-        </div>
-        <h2 class="question" id="questionText">Yuklanmoqda...</h2>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackText"></div>
-        <div class="actions">
-          <span id="tipText" style="font-size:13px;font-weight:700;color:#52525b;">Ketma-ket javoblar ko‘proq ball beradi!</span>
-          <button class="btn-sm" id="nextBtn">Keyingi savol →</button>
-        </div>
-      </section>
-
-      <aside class="card">
-        <h2 style="margin:0 0 12px;font-size:19px;font-weight:900;">🏆 Podium va Reyting</h2>
-        <div class="podium" id="podiumBox"></div>
-        <div class="lb-list" id="leaderboard"></div>
-      </aside>
-    </div>
-  </div>
-
-  <script>
-    const bank = [
-      // MATEMATIKA (5 ta)
-      { subject: "Matematika", q: "24 × 5 nechaga teng?", options: ["110", "120", "125", "140"], answer: 1 },
-      { subject: "Matematika", q: "144 ni 12 ga bo‘lsak necha chiqadi?", options: ["10", "11", "12", "14"], answer: 2 },
-      { subject: "Matematika", q: "Tomoni 8 sm bo‘lgan kvadratning yuzi nechaga teng?", options: ["16 sm²", "32 sm²", "64 sm²", "48 sm²"], answer: 2 },
-      { subject: "Matematika", q: "480 + 325 yig‘indini toping.", options: ["795", "805", "815", "705"], answer: 1 },
-      { subject: "Matematika", q: "16 ning kvadrati nechaga teng?", options: ["196", "225", "256", "289"], answer: 2 },
-
-      // INGLIZ TILI (5 ta)
-      { subject: "Ingliz tili", q: "'Knowledge' so‘zining o‘zbekcha ma’nosi nima?", options: ["Bilim", "Sayohat", "Tajriba", "Umid"], answer: 0 },
-      { subject: "Ingliz tili", q: "'Child' so‘zining ko‘plik shakli qaysi?", options: ["Childs", "Children", "Childes", "Childrens"], answer: 1 },
-      { subject: "Ingliz tili", q: "To‘g‘ri shaklni tanlang: She ___ to school every day.", options: ["go", "goes", "going", "gone"], answer: 1 },
-      { subject: "Ingliz tili", q: "'Challenge' so‘zining ma’nosi nima?", options: ["Sinov / Chorlov", "Yutuq", "Kitob", "Qoida"], answer: 0 },
-      { subject: "Ingliz tili", q: "'Fast' so‘zining zid ma’nosi (antonimi) qaysi?", options: ["Quick", "Slow", "High", "Bright"], answer: 1 },
-
-      // BIOLOGIYA (5 ta)
-      { subject: "Biologiya", q: "Oqsilning asosiy qurilish materiali nima?", options: ["Glyukoza", "Aminokislotalar", "Yog‘ kislotalari", "Kraxmal"], answer: 1 },
-      { subject: "Biologiya", q: "O‘simliklarda fotosintez jarayoni asosan qayerda kechadi?", options: ["Ildizda", "Bargdagi xloroplastda", "Poyada", "Gulda"], answer: 1 },
-      { subject: "Biologiya", q: "Hujayraning 'energiya stansiyasi' deb qaysi organoid ataladi?", options: ["Mitoxondriya", "Yadro", "Ribosoma", "Lizosoma"], answer: 0 },
-      { subject: "Biologiya", q: "Inson organizmidagi eng katta organ qaysi?", options: ["Jigar", "Teri", "O‘pka", "Yurak"], answer: 1 },
-      { subject: "Biologiya", q: "Qonning kislorod tashiydigan shaklli elementi qaysi?", options: ["Eritrotsit", "Leykotsit", "Trombotsit", "Plazma"], answer: 0 },
-
-      // INFORMATIKA (5 ta)
-      { subject: "Informatika", q: "HTML fayllar odatda qanday kengaytmaga ega bo‘ladi?", options: [".mp3", ".html", ".exe", ".zip"], answer: 1 },
-      { subject: "Informatika", q: "1 Kilobayt (KB) nechta baytga teng?", options: ["100 bayt", "512 bayt", "1024 bayt", "2000 bayt"], answer: 2 },
-      { subject: "Informatika", q: "Matnni joylashtirish (paste) uchun qaysi tugmalar bosiladi?", options: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + P"], answer: 1 },
-      { subject: "Informatika", q: "Kompyuterning 'miyasi' deb odatda qaysi qism ataladi?", options: ["Monitor", "Protsessor (CPU)", "Klaviatura", "Sichqoncha"], answer: 1 },
-      { subject: "Informatika", q: "Veb-saytlarni internetda ochish dasturi nima deyiladi?", options: ["Brauzer", "Arxivator", "Drayver", "Antivirus"], answer: 0 }
-    ];
-
-    const subjects = ["Barchasi", "Matematika", "Ingliz tili", "Biologiya", "Informatika"];
-
-    let playerName = "Nurislom";
-    let index = 0;
-    let score = 0;
-    let streak = 0;
-    let answered = false;
-    let activeSubject = "Barchasi";
-    let timeLeft = 20;
-    let timerId = null;
-
-    function enterQuest() {
-      const val = document.getElementById("playerNameInput").value.trim();
-      playerName = val || "Nurislom";
-      document.getElementById("greetingText").textContent = `O‘yinchi: ${playerName}`;
-      document.getElementById("welcomeScreen").classList.add("hidden");
-      document.getElementById("appScreen").classList.add("active");
-      renderSubjects();
-      renderQuestion();
-      updateStats();
-    }
-
-    function backToWelcome() {
-      clearInterval(timerId);
-      document.getElementById("appScreen").classList.remove("active");
-      document.getElementById("welcomeScreen").classList.remove("hidden");
-    }
-
-    function filteredQuestions() {
-      if (activeSubject === "Barchasi") return bank;
-      return bank.filter(item => item.subject === activeSubject);
-    }
-
-    function renderSubjects() {
-      const bar = document.getElementById("subjectBar");
-      bar.innerHTML = "";
-      subjects.forEach(s => {
-        const count = s === "Barchasi" ? bank.length : bank.filter(q => q.subject === s).length;
-        const btn = document.createElement("button");
-        btn.className = "subj-btn" + (s === activeSubject ? " active" : "");
-        btn.textContent = `${s} (${count})`;
-        btn.onclick = () => {
-          activeSubject = s;
-          index = 0;
-          renderSubjects();
-          renderQuestion();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
-    function startTimer() {
-      clearInterval(timerId);
-      timeLeft = 20;
-      document.getElementById("timerPill").textContent = `⏱ ${timeLeft}s`;
-      timerId = setInterval(() => {
-        timeLeft -= 1;
-        document.getElementById("timerPill").textContent = `⏱ ${timeLeft}s`;
-        if (timeLeft <= 0 && !answered) {
-          clearInterval(timerId);
-          answered = true;
-          streak = 0;
-          const list = filteredQuestions();
-          const item = list[index];
-          const allBtns = document.querySelectorAll(".opt-btn");
-          allBtns[item.answer].classList.add("correct");
-          document.getElementById("feedbackText").textContent = `Vaqt tugadi! To‘g‘ri javob: ${item.options[item.answer]}`;
-          updateStats();
-        }
-      }, 1000);
-    }
-
-    function updateStats() {
-      const level = Math.floor(score / 50) + 1;
-      document.getElementById("scorePill").textContent = `Ball: ${score}`;
-      document.getElementById("streakPill").textContent = `Ketma-ket: ${streak}`;
-      document.getElementById("levelPill").textContent = `Daraja: ${level}`;
-      renderLeaderboard();
-    }
-
-    function renderQuestion() {
-      const list = filteredQuestions();
-      if (index >= list.length) index = 0;
-      const item = list[index];
-      answered = false;
-
-      document.getElementById("qCounter").textContent = `Savol ${index + 1} / ${list.length}`;
-      document.getElementById("qSubject").textContent = item.subject;
-      document.getElementById("questionText").textContent = item.q;
-      document.getElementById("feedbackText").textContent = "";
-
-      const box = document.getElementById("optionsBox");
-      box.innerHTML = "";
-
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (answered) return;
-          answered = true;
-          clearInterval(timerId);
-          const allBtns = box.querySelectorAll(".opt-btn");
-          if (i === item.answer) {
-            btn.classList.add("correct");
-            streak += 1;
-            const gained = 20 + (streak - 1) * 5;
-            score += gained;
-            document.getElementById("feedbackText").textContent = `Barakalla! +${gained} ball qo‘shildi.`;
-          } else {
-            btn.classList.add("wrong");
-            allBtns[item.answer].classList.add("correct");
-            streak = 0;
-            document.getElementById("feedbackText").textContent = `Xato! To‘g‘ri javob: ${item.options[item.answer]}`;
-          }
-          updateStats();
-        };
-        box.appendChild(btn);
-      });
-
-      startTimer();
-    }
-
-    function renderLeaderboard() {
-      const players = [
-        { name: `${playerName} (Siz)`, pts: score },
-        { name: "Madina", pts: 120 },
-        { name: "Javohir", pts: 90 },
-        { name: "Aziza", pts: 60 },
-        { name: "Sardor", pts: 40 }
-      ].sort((a, b) => b.pts - a.pts);
-
-      const top3 = [players[1] || { name: "-", pts: 0 }, players[0] || { name: "-", pts: 0 }, players[2] || { name: "-", pts: 0 }];
-      const heights = ["pod-2", "pod-1", "pod-3"];
-      const ranks = ["2", "1", "3"];
-
-      const pod = document.getElementById("podiumBox");
-      pod.innerHTML = "";
-      top3.forEach((p, idx) => {
-        pod.innerHTML += `
-          <div class="pod-col">
-            <div class="pod-name">${p.name}</div>
-            <div class="pod-pts">${p.pts} ball</div>
-            <div class="pod-block ${heights[idx]}">${ranks[idx]}</div>
+    <!-- 2. ASOSIY MENYU -->
+    <section id="homeScreen" class="screen">
+      <div class="head-row">
+        <div class="user-chip">
+          <div class="avatar">🧑‍🎓</div>
+          <div>
+            <div style="font-weight:900;font-size:15px;">Zukko O‘quvchi</div>
+            <div style="font-size:11.5px;color:#64748b;font-weight:700;">Daraja <span id="homeLevel">1</span></div>
           </div>
-        `;
-      });
+        </div>
+        <div class="badge-pill">⭐ <span id="homeScore">0</span> ball</div>
+      </div>
 
-      const lb = document.getElementById("leaderboard");
-      lb.innerHTML = "";
-      players.forEach((p, idx) => {
-        const row = document.createElement("div");
-        row.className = "lb-item";
-        row.innerHTML = `<span>#${idx + 1} ${p.name}</span><span>${p.pts} ball</span>`;
-        lb.appendChild(row);
-      });
-    }
-
-    document.getElementById("nextBtn").onclick = () => {
-      const list = filteredQuestions();
-      index = (index + 1) % list.length;
-      renderQuestion();
-    };
-  </script>
-</body>
-</html>
+      <div class="champ-banner" onclick="
